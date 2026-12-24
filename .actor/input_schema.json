@@ -1,0 +1,107 @@
+{
+  "title": "DocForge MCP",
+  "description": "Select an action and edit its matching JSON field. Only the selected field runs. Add fileName or includeBase64 inside that field as needed.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": ["action"],
+  "properties": {
+    "action": {
+      "title": "Action",
+      "type": "string",
+      "description": "Choose the output to generate.",
+      "editor": "select",
+      "enum": ["generate_excel", "generate_docx", "generate_pdf", "generate_chart", "reconcile_tables"],
+      "enumTitles": ["Excel workbook", "Word document", "PDF report", "SVG chart", "Reconcile tables"],
+      "default": "generate_excel",
+      "prefill": "generate_excel"
+    },
+    "generate_excel": {
+      "title": "Excel workbook",
+      "type": "object",
+      "editor": "json",
+      "description": "Supply sheets with object rows. Optional column summaries include SUM, AVERAGE and COUNT.",
+      "prefill": {
+        "fileName": "sales.xlsx",
+        "sheets": [
+          {
+            "name": "Sales",
+            "columns": [
+              { "key": "region", "header": "Region" },
+              { "key": "sales", "header": "Net sales", "format": "currency", "summary": "SUM" }
+            ],
+            "rows": [
+              { "region": "West", "sales": 12500 },
+              { "region": "East", "sales": 9100 }
+            ],
+            "highlights": [
+              { "key": "sales", "operator": "greaterThan", "value": 10000, "color": "#BCF5DC" }
+            ]
+          }
+        ]
+      }
+    },
+    "generate_docx": {
+      "title": "Word document",
+      "type": "object",
+      "editor": "json",
+      "description": "Supply a title and Markdown or sections for your Word document.",
+      "prefill": {
+        "title": "Quarterly review",
+        "subtitle": "Regional sales",
+        "markdown": "# Highlights\n- West led sales\n- East exceeded target",
+        "sections": [{ "type": "callout", "text": "Total sales reached $21,600." }]
+      }
+    },
+    "generate_pdf": {
+      "title": "PDF report",
+      "type": "object",
+      "editor": "json",
+      "description": "Choose executive, minimal, invoice or modern styling.",
+      "prefill": {
+        "title": "Sales report",
+        "theme": "executive",
+        "metadata": { "Period": "Q1" },
+        "sections": [
+          {
+            "type": "table",
+            "headers": ["Region", "Sales"],
+            "rows": [
+              ["West", "$12,500"],
+              ["East", "$9,100"]
+            ]
+          }
+        ]
+      }
+    },
+    "generate_chart": {
+      "title": "SVG chart",
+      "type": "object",
+      "editor": "json",
+      "description": "Use bar, horizontal_bar, line, area, pie, donut or kpi_grid with label and value pairs.",
+      "prefill": {
+        "type": "bar",
+        "title": "Regional sales",
+        "data": [
+          { "label": "West", "value": 12500 },
+          { "label": "East", "value": 9100 }
+        ]
+      }
+    },
+    "reconcile_tables": {
+      "title": "Reconciliation",
+      "type": "object",
+      "editor": "json",
+      "description": "Enter JSON object arrays or CSV strings. Keys ignore case and extra spaces. The first row for each key is retained.",
+      "prefill": {
+        "leftRows": "id,amount\nA,120\nB,75",
+        "rightRows": [
+          { "id": "a", "amount": 120 },
+          { "id": "B", "amount": 70 }
+        ],
+        "keyColumn": "id",
+        "amountColumn": "amount",
+        "includeExcel": true
+      }
+    }
+  }
+}

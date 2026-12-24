@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "docforge-mcp",
+  "title": "DocForge MCP",
+  "version": "1.0",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json"
+}
