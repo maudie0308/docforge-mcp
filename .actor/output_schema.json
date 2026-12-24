@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "DocForge MCP Output",
+  "description": "Links to the generated deliverable summary dataset and binary artifacts in the default key-value store.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Summary Dataset",
+      "description": "Structured metadata, reconciliation metrics, and direct download URLs for generated deliverables.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "artifacts": {
+      "type": "string",
+      "title": "Generated Files (Key-Value Store)",
+      "description": "Binary Excel (.xlsx), Word (.docx), PDF (.pdf), and SVG (.svg) deliverables stored in the default key-value store.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+    }
+  }
+}
