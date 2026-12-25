@@ -1,0 +1,207 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DocForge MCP API",
+    "version": "1.1.0",
+    "description": "Agent-to-Office Standby MCP Server & REST API: generate formatted Excel (.xlsx) workbooks with formulas, Word (.docx) reports, themed PDFs (.pdf), XSS-safe SVG charts (.svg), and multi-table financial reconciliations."
+  },
+  "servers": [
+    {
+      "url": "https://juicy-attic--docforge-mcp.apify.actor",
+      "description": "Apify Cloud Standby Server"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "Server readiness check",
+        "responses": {
+          "200": {
+            "description": "Service is healthy and ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "server": { "type": "string", "example": "docforge-mcp" },
+                    "version": { "type": "string", "example": "1.0.0" },
+                    "tools": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "mcpEndpoint",
+        "summary": "Model Context Protocol (Streamable HTTP) endpoint",
+        "description": "Stateless Streamable HTTP MCP transport exposing generate_excel, generate_docx, generate_pdf, generate_chart, and reconcile_tables.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "JSON-RPC 2.0 MCP response" }
+        }
+      }
+    },
+    "/api/tools/generate_excel": {
+      "post": {
+        "operationId": "generateExcel",
+        "summary": "Generate multi-sheet formatted Excel (.xlsx) workbook with formulas",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["sheets"],
+                "properties": {
+                  "fileName": { "type": "string", "example": "sales.xlsx" },
+                  "includeBase64": { "type": "boolean", "default": false },
+                  "sheets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["name", "rows"],
+                      "properties": {
+                        "name": { "type": "string" },
+                        "columns": { "type": "array", "items": { "type": "object" } },
+                        "rows": { "type": "array", "items": { "type": "object" } },
+                        "highlights": { "type": "array", "items": { "type": "object" } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Generated .xlsx metadata and download URL" }
+        }
+      }
+    },
+    "/api/tools/generate_docx": {
+      "post": {
+        "operationId": "generateDocx",
+        "summary": "Generate formatted Word (.docx) document from Markdown or sections",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title"],
+                "properties": {
+                  "fileName": { "type": "string", "example": "report.docx" },
+                  "title": { "type": "string" },
+                  "subtitle": { "type": "string" },
+                  "markdown": { "type": "string" },
+                  "sections": { "type": "array", "items": { "type": "object" } },
+                  "includeBase64": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Generated .docx metadata and download URL" }
+        }
+      }
+    },
+    "/api/tools/generate_pdf": {
+      "post": {
+        "operationId": "generatePdf",
+        "summary": "Generate themed pure-Node PDF report",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title"],
+                "properties": {
+                  "fileName": { "type": "string", "example": "report.pdf" },
+                  "title": { "type": "string" },
+                  "theme": { "type": "string", "enum": ["executive", "minimal", "invoice", "modern"] },
+                  "metadata": { "type": "object" },
+                  "markdown": { "type": "string" },
+                  "sections": { "type": "array", "items": { "type": "object" } },
+                  "includeBase64": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Generated .pdf metadata and download URL" }
+        }
+      }
+    },
+    "/api/tools/generate_chart": {
+      "post": {
+        "operationId": "generateChart",
+        "summary": "Render publication-grade XSS-safe SVG chart",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["type", "data"],
+                "properties": {
+                  "type": { "type": "string", "enum": ["bar", "horizontal_bar", "line", "area", "pie", "donut", "kpi_grid"] },
+                  "title": { "type": "string" },
+                  "data": { "type": "array", "items": { "type": "object" } },
+                  "palette": { "type": "array", "items": { "type": "string" } },
+                  "includeBase64": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Generated .svg metadata and download URL" }
+        }
+      }
+    },
+    "/api/tools/reconcile_tables": {
+      "post": {
+        "operationId": "reconcileTables",
+        "summary": "Clean, deduplicate, and reconcile two CSV or JSON tables with optional Excel audit report",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["leftRows", "keyColumn"],
+                "properties": {
+                  "leftRows": {},
+                  "rightRows": {},
+                  "keyColumn": { "type": "string" },
+                  "amountColumn": { "type": "string" },
+                  "tolerance": { "type": "number", "default": 0 },
+                  "includeExcel": { "type": "boolean", "default": false }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Reconciliation summary, categorized rows, and optional .xlsx download URL" }
+        }
+      }
+    }
+  }
+}

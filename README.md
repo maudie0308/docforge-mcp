@@ -1,5 +1,11 @@
 # DocForge MCP — Agent-to-Office PDF, Excel, DOCX, Chart & Table Pipeline
 
+[![Run on Apify Store](https://img.shields.io/badge/Apify%20Store-Run%20DocForge%20MCP-00A859?style=for-the-badge&logo=apify)](https://apify.com/juicy_attic/docforge-mcp)
+[![MCP Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-5144DC?style=for-the-badge)](https://apify.com/juicy_attic/docforge-mcp)
+[![Commercial Support](https://img.shields.io/badge/PayPal-Commercial%20License-00457C?style=for-the-badge&logo=paypal)](https://paypal.me/maxmaudie0308)
+
+> **Hosted Cloud Endpoint (Live on Apify Store)**: [`https://apify.com/juicy_attic/docforge-mcp`](https://apify.com/juicy_attic/docforge-mcp) · **Studio Catalog**: [`https://maudie0308.github.io/max-ai-studio/`](https://maudie0308.github.io/max-ai-studio/)
+
 Turn structured JSON, CSV, and Markdown from AI agents (**Claude, ChatGPT, Codex, Cursor, Windsurf**) and workflow tools (**n8n, Make, Zapier**) into client-ready **Excel workbooks (`.xlsx`), Word reports (`.docx`), styled PDFs (`.pdf`), crisp SVG charts (`.svg`), and reconciled datasets** — in under 1 second, with zero headless browser overhead.
 
 Built as an **Apify Standby MCP Server + Batch Actor** with transparent **Pay-Per-Event (PPE)** billing. Failed runs and invalid inputs are **never billed**.
@@ -37,7 +43,7 @@ Add DocForge MCP as a remote Streamable HTTP MCP server using your Apify API tok
 {
   "mcpServers": {
     "docforge": {
-      "url": "https://<YOUR_USERNAME>--docforge-mcp.apify.actor/mcp",
+      "url": "https://juicy-attic--docforge-mcp.apify.actor/mcp",
       "headers": {
         "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
       }
@@ -51,7 +57,7 @@ Add DocForge MCP as a remote Streamable HTTP MCP server using your Apify API tok
 **Generate a formatted Excel workbook with `SUM` formulas and conditional highlights:**
 
 ```bash
-curl -X POST "https://<YOUR_USERNAME>--docforge-mcp.apify.actor/api/tools/generate_excel" \
+curl -X POST "https://juicy-attic--docforge-mcp.apify.actor/api/tools/generate_excel" \
   -H "Authorization: Bearer <YOUR_APIFY_TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -78,7 +84,7 @@ curl -X POST "https://<YOUR_USERNAME>--docforge-mcp.apify.actor/api/tools/genera
 **Render a standalone SVG chart:**
 
 ```bash
-curl -X POST "https://<YOUR_USERNAME>--docforge-mcp.apify.actor/api/tools/generate_chart" \
+curl -X POST "https://juicy-attic--docforge-mcp.apify.actor/api/tools/generate_chart" \
   -H "Authorization: Bearer <YOUR_APIFY_TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{
