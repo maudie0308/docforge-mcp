@@ -4,6 +4,8 @@
 [![MCP Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-5144DC?style=for-the-badge)](https://apify.com/juicy_attic/docforge-mcp)
 [![Commercial Support](https://img.shields.io/badge/PayPal-Commercial%20License-00457C?style=for-the-badge&logo=paypal)](https://paypal.me/maxmaudie0308)
 
+[![DocForge MCP connector](https://glama.ai/mcp/connectors/io.github.maudie0308/docforge-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.maudie0308/docforge-mcp)
+
 > **Hosted Cloud Endpoint (Live on Apify Store)**: [`https://apify.com/juicy_attic/docforge-mcp`](https://apify.com/juicy_attic/docforge-mcp) · **Studio Catalog**: [`https://maudie0308.github.io/max-ai-studio/`](https://maudie0308.github.io/max-ai-studio/)
 
 Turn structured JSON, CSV, and Markdown from AI agents (**Claude, ChatGPT, Codex, Cursor, Windsurf**) and workflow tools (**n8n, Make, Zapier**) into client-ready **Excel workbooks (`.xlsx`), Word reports (`.docx`), styled PDFs (`.pdf`), crisp SVG charts (`.svg`), and reconciled datasets** — in under 1 second, with zero headless browser overhead.

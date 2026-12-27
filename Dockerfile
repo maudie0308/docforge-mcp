@@ -15,4 +15,5 @@ ENV HOME=/opt/docforge
 COPY package*.json ./
 RUN npm ci --omit=dev --no-audit && npm cache clean --force
 COPY --from=build --chown=1000:1000 /opt/docforge/dist ./dist
+EXPOSE 8080
 CMD ["npm", "start"]
